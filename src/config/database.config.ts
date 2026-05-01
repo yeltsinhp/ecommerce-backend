@@ -16,7 +16,7 @@ export const getDatabaseConfig = (
     autoLoadEntities: true,
 
     // MVP only
-    synchronize: true,
+    synchronize: false,
 
     logging: true,
 
