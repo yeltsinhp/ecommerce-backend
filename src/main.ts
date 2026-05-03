@@ -14,6 +14,12 @@ async function bootstrap() {
     }),
   );
 
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true, // 🔥 ESTO ES CLAVE
+    }),
+  );
+
   // (opcional pero recomendado)
   app.enableCors();
 
