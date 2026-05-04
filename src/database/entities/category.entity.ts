@@ -4,8 +4,8 @@ import { BaseEntity } from './base.entity';
 
 @Entity('categories')
 export class Category extends BaseEntity {
-    @PrimaryGeneratedColumn('uuid')
-    id!: string;
+    @PrimaryGeneratedColumn()
+    id!: number;
 
     @Column()
     name!: string;

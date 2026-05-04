@@ -23,7 +23,7 @@ export class CategoriesService extends BaseService<Category> {
         });
     }
 
-    async findOne(id: string) {
+    async findOne(id: number) {
         const category = await this.repo.findOne({
             where: { id, status: 1, deletedAt: IsNull() },
         });
@@ -33,7 +33,7 @@ export class CategoriesService extends BaseService<Category> {
         return category;
     }
 
-    async update(id: string, dto: UpdateCategoryDto) {
+    async update(id: number, dto: UpdateCategoryDto) {
         const category = await this.findOne(id);
 
         Object.assign(category, dto);
@@ -41,7 +41,7 @@ export class CategoriesService extends BaseService<Category> {
         return this.repo.save(category);
     }
 
-    async remove(id: string) {
+    async remove(id: number) {
         const category = await this.findOne(id);
 
         return this.softDelete(category);

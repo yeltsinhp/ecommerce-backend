@@ -17,7 +17,7 @@ export class CategoriesController {
     }
 
     @Get(':id')
-    findOne(@Param('id') id: string) {
+    findOne(@Param('id') id: number) {
         return this.service.findOne(id);
     }
 
@@ -31,14 +31,14 @@ export class CategoriesController {
     @UseGuards(JwtAuthGuard, RolesGuard)
     @Roles(Role.ADMIN)
     @Patch(':id')
-    update(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
+    update(@Param('id') id: number, @Body() dto: UpdateCategoryDto) {
         return this.service.update(id, dto);
     }
 
     @UseGuards(JwtAuthGuard, RolesGuard)
     @Roles(Role.ADMIN)
     @Delete(':id')
-    remove(@Param('id') id: string) {
+    remove(@Param('id') id: number) {
         return this.service.remove(id);
     }
 }

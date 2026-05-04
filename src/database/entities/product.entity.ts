@@ -5,14 +5,16 @@ import {
     Column,
     ManyToOne,
     JoinColumn,
+    OneToMany,
 } from 'typeorm';
 import { BaseEntity } from './base.entity';
 import { Category } from './category.entity';
+import { ProductImage } from './product_images.entity';
 
 @Entity('products')
 export class Product extends BaseEntity {
-    @PrimaryGeneratedColumn('uuid')
-    id!: string;
+    @PrimaryGeneratedColumn()
+    id!: number;
 
     @Column()
     name!: string;
@@ -32,4 +34,7 @@ export class Product extends BaseEntity {
     @ManyToOne(() => Category)
     @JoinColumn({ name: 'category_id' })
     category?: Category;
+
+    @OneToMany(() => ProductImage, image => image.product)
+    images!: ProductImage[];
 }
